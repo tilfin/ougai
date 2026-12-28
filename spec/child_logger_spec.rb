@@ -29,6 +29,18 @@ describe Ougai::ChildLogger do
     items[0]
   }
 
+  describe '#<<' do
+    it 'writes raw fragments to the parent device through nested children' do
+      child = parent_logger.child(request_id: 42)
+      child.level = :fatal
+
+      child << 'request'
+      child.child << " sent\n"
+
+      expect(io.string).to eq("request sent\n")
+    end
+  end
+
   describe '#level' do
     let(:logger) { parent_logger.child }
     let(:log_msg) { 'log message' }

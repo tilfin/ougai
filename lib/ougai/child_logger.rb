@@ -26,6 +26,11 @@ module Ougai
       end
     end
 
+    # Write a raw message to the parent log device, just like Logger#<<.
+    def <<(message)
+      @parent << message
+    end
+
     # Set logging severity threshold.
     # Note that the log level below parent one does not work.
     # @param severity [Integer|String|Symbol] The Severity of the log message.
